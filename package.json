@@ -7,7 +7,8 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "esbuild tests/*.test.ts --bundle --platform=node --format=esm --outdir=/tmp/compost-tests --out-extension:.js=.mjs --log-level=warning && node --test '/tmp/compost-tests/*.mjs'"
   },
   "dependencies": {
     "@fontsource/barlow": "5.2.8",
